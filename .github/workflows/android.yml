@@ -25,6 +25,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Check AndroidManifest XML
+        working-directory: NoomiClone-Mod-fixed-build/NoomiClone-Mod-Final
+        run: |
+          echo "=== Manifest ==="
+          nl -ba app/src/main/AndroidManifest.xml
+          echo "=== XML validation ==="
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('XML is valid')"
+
       - name: Build APK
         working-directory: NoomiClone-Mod-fixed-build/NoomiClone-Mod-Final
         run: |
