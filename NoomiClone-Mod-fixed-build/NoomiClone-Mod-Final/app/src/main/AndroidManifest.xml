@@ -1,4 +1,14 @@
 
+      - name: Check AndroidManifest XML
+        working-directory: NoomiClone-Mod-fixed-build/NoomiClone-Mod-Final
+        run: |
+          echo "=== AndroidManifest.xml ==="
+          nl -ba app/src/main/AndroidManifest.xml
+
+          echo "=== XML validation ==="
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('XML is valid')"
+
+
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
