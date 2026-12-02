@@ -1,19 +1,8 @@
 
-      - name: Check AndroidManifest XML
-        working-directory: NoomiClone-Mod-fixed-build/NoomiClone-Mod-Final
-        run: |
-          echo "=== AndroidManifest.xml ==="
-          nl -ba app/src/main/AndroidManifest.xml
-
-          echo "=== XML validation ==="
-          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('XML is valid')"
-
-
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-permission
-        android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <application
         android:allowBackup="false"
@@ -23,12 +12,10 @@
         <activity
             android:name=".MainActivity"
             android:exported="true">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
 
         <service
@@ -36,5 +23,4 @@
             android:exported="false" />
 
     </application>
-
 </manifest>
