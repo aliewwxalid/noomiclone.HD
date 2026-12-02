@@ -25,39 +25,15 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Find project directory
-        shell: bash
-        run: |
-          if [ -f settings.gradle ] || [ -f settings.gradle.kts ]; then
-            PROJECT_DIR="."
-          elif [ -f NoomiClone-Mod-fixed-build/settings.gradle ] || [ -f NoomiClone-Mod-fixed-build/settings.gradle.kts ]; then
-            PROJECT_DIR="NoomiClone-Mod-fixed-build"
-          else
-            echo "ERROR: settings.gradle not found"
-            find . -maxdepth 3 -name settings.gradle -o -name settings.gradle.kts
-            exit 1
-          fi
-
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-          echo "Project directory: $PROJECT_DIR"
-
-      - name: Prepare Gradle Wrapper
-        shell: bash
-        run: |
-          cd "$PROJECT_DIR"
-          if [ ! -f gradlew ]; then
-            gradle wrapper --gradle-version 8.9
-          fi
-          chmod +x gradlew
-
       - name: Build APK
+        working-directory: NoomiClone-Mod-fixed-build/NoomiClone-Mod-Final
         run: |
-          cd "$PROJECT_DIR"
+          chmod +x gradlew
           ./gradlew clean assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NoomiClone-Mod-debug
-          path: NoomiClone-Mod-fixed-build/app/build/outputs/apk/debug/*.apk
+          path: NoomiClone-Mod-fixed-build/NoomiClone-Mod-Final/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
