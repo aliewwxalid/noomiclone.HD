@@ -25,37 +25,39 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Detect Android NDK and CMake
+      - name: Find project directory
         shell: bash
         run: |
-          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          NDK="${ANDROID_NDK_HOME:-}"
-
-          if [ -z "$NDK" ] || [ ! -d "$NDK" ]; then
-            NDK="$(find "$SDK/ndk" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1)"
-          fi
-
-          if [ -z "$NDK" ] || [ ! -d "$NDK" ]; then
-            echo "Android NDK not found"
+          if [ -f settings.gradle ] || [ -f settings.gradle.kts ]; then
+            PROJECT_DIR="."
+          elif [ -f NoomiClone-Mod-fixed-build/settings.gradle ] || [ -f NoomiClone-Mod-fixed-build/settings.gradle.kts ]; then
+            PROJECT_DIR="NoomiClone-Mod-fixed-build"
+          else
+            echo "ERROR: settings.gradle not found"
+            find . -maxdepth 3 -name settings.gradle -o -name settings.gradle.kts
             exit 1
           fi
 
-          echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
-          echo "Using NDK: $NDK"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Project directory: $PROJECT_DIR"
 
       - name: Prepare Gradle Wrapper
+        shell: bash
         run: |
+          cd "$PROJECT_DIR"
           if [ ! -f gradlew ]; then
             gradle wrapper --gradle-version 8.9
           fi
           chmod +x gradlew
 
       - name: Build APK
-        run: ./gradlew clean assembleDebug
+        run: |
+          cd "$PROJECT_DIR"
+          ./gradlew clean assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NoomiClone-Mod-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: NoomiClone-Mod-fixed-build/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
