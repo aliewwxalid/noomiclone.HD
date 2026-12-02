@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+set -eu
+APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ ! -f "$APP_HOME/gradle/wrapper/gradle-wrapper.jar" ]; then
+  if ! command -v gradle >/dev/null 2>&1; then
+    echo "Gradle wrapper JAR is not present. Install Gradle or use the supplied GitHub Actions workflow, which generates the wrapper." >&2
+    exit 1
+  fi
+  (cd "$APP_HOME" && gradle wrapper --gradle-version 8.9)
+fi
+exec java ${JAVA_OPTS:-} ${GRADLE_OPTS:-} -classpath "$APP_HOME/gradle/wrapper/gradle-wrapper.jar" org.gradle.wrapper.GradleWrapperMain "$@"
